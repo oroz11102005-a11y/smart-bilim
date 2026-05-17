@@ -1,1 +1,18 @@
-<!DOCTYPE html><html lang="ky"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Админ — Smart Bilim</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><div class="logo">🎓</div><div><h1>Smart Bilim</h1><p>Онлайн баалоо жана мониторинг системасы</p></div></div><nav><a href="index.html">Башкы бет</a><a href="about.html">Маалымат</a><a href="login.html">Кирүү</a><a href="test.html">Тест</a><a href="monitoring.html">Мониторинг</a><a href="teacher.html">Мугалим панели</a><a href="admin.html">Админ</a></nav></header><main class="panel"><div class="section-head"><div class="mini-logo">⚙️</div><h2>Админ панели</h2></div><p id="userInfo" class="small"></p><div class="grid-2"><div><h3>Жаңы суроо кошуу</h3><div class="row"><div><label>Класс</label><select id="adminClass" onchange="showAdminQuestions()"><option value="5">5-класс</option><option value="6">6-класс</option><option value="7">7-класс</option><option value="8">8-класс</option><option value="9">9-класс</option></select></div><div><label>Предмет</label><select id="adminSubject" onchange="showAdminQuestions()"></select></div></div><label>Суроо</label><input id="newQuestion" placeholder="Суроону жазыңыз"><label>Вариант A</label><input id="opt1"><label>Вариант B</label><input id="opt2"><label>Вариант C</label><input id="opt3"><div class="row"><div><label>Туура жооп</label><select id="correctAnswer"><option value="a">A</option><option value="b">B</option><option value="c">C</option></select></div><div><label>Деңгээл</label><select id="level"><option>Оңой</option><option>Орто</option><option>Татаал</option></select></div></div><label>Түшүндүрмө</label><textarea id="explain"></textarea><button class="btn blue" onclick="addQuestion()">Суроо кошуу</button><button class="btn red" onclick="logout()">Чыгуу</button><div id="adminMessage" class="result-box"></div></div><div><h3>Суроолор тизмеси</h3><br><div id="adminList"></div></div></div></main><script src="data.js"></script><script src="auth.js"></script><script src="app.js"></script><script>requireRole(['admin']);initAdmin();</script></body></html>
+<!DOCTYPE html>
+<html lang="ky"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Админ панели</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="header"><a class="logo" href="admin.html">Smart <span>Bilim</span></a><nav class="nav"><a href="monitoring.html">Мониторинг</a><a href="teacher.html">Мугалим панели</a><button onclick="logout()">Чыгуу</button></nav></header>
+<main class="container">
+<section class="grid">
+<div class="stat"><strong id="usersCount">0</strong><p>Колдонуучу</p></div>
+<div class="stat"><strong id="resultsCount">0</strong><p>Жыйынтык</p></div>
+<div class="stat"><strong>8</strong><p>Предмет</p></div>
+</section>
+<section class="card" style="margin-top:20px"><h2>Админ панели</h2><p>Админ бардык бөлүмдөрдү көрө алат.</p></section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+<script>protectPage(['admin']); loadAdminStats();</script>
+</body></html>

@@ -1,1 +1,22 @@
-<!DOCTYPE html><html lang="ky"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Тест — Smart Bilim</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><div class="logo">🎓</div><div><h1>Smart Bilim</h1><p>Онлайн баалоо жана мониторинг системасы</p></div></div><nav><a href="index.html">Башкы бет</a><a href="about.html">Маалымат</a><a href="login.html">Кирүү</a><a href="test.html">Тест</a><a href="monitoring.html">Мониторинг</a><a href="teacher.html">Мугалим панели</a><a href="admin.html">Админ</a></nav></header><main class="panel"><div class="section-head"><div class="mini-logo">📝</div><h2>Тест тапшыруу</h2></div><p id="userInfo" class="small"></p><div class="grid-2"><div><div class="row"><div><label>Окуучунун аты-жөнү</label><input id="studentName" placeholder="Аты-жөнү"></div><div><label>Класс</label><select id="classSelect" onchange="loadQuestions()"><option value="5">5-класс</option><option value="6">6-класс</option><option value="7">7-класс</option><option value="8">8-класс</option><option value="9">9-класс</option></select></div></div><label>Предмет</label><div id="subjectGrid" class="subject-grid"></div><p><b>Таймер:</b> <span id="timer">15:00</span> | <b>Суроо:</b> <span id="qCount">15</span></p><br><form id="quizForm"></form><div id="resultBox" class="result-box"></div></div><div class="hint"><h3>Эреже</h3><p>Ар бир предметте 15 суроо: оңой, орто жана татаал деңгээлдер аралаш берилет. Жыйынтык автоматтык эсептелет.</p><button class="btn red" onclick="logout()">Чыгуу</button></div></div></main><script src="data.js"></script><script src="auth.js"></script><script src="app.js"></script><script>requireRole(['student','teacher','admin']);initSubjects();loadQuestions();initTimer();let u=currentUser();if(u)document.getElementById('studentName').value=u.name;</script></body></html>
+<!DOCTYPE html>
+<html lang="ky"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Тест — Smart Bilim</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="header"><a class="logo" href="student.html">Smart <span>Bilim</span></a><nav class="nav"><a href="student.html">Окуучу панели</a><button onclick="logout()">Чыгуу</button></nav></header>
+<main class="container">
+<section class="card">
+<h2>Тест тапшыруу</h2>
+<div class="grid two">
+<div><label>Класс</label><select id="grade" onchange="loadQuiz()"><option value="5">5-класс</option><option value="6">6-класс</option><option value="7">7-класс</option><option value="8">8-класс</option><option value="9">9-класс</option></select></div>
+<div><label>Предмет</label><select id="subject" onchange="loadQuiz()"><option value="informatics">Информатика</option><option value="math">Математика</option><option value="kyrgyz">Кыргыз тили</option><option value="russian">Орус тили</option><option value="english">Англис тили</option><option value="geography">География</option><option value="biology">Биология</option><option value="chemistry">Химия</option></select></div>
+</div>
+<p><b>Таймер:</b> <span id="timer">20:00</span></p>
+<div id="quiz"></div>
+<div id="result" class="result hidden"></div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/auth.js"></script><script src="js/questions.js"></script><script src="js/app.js"></script>
+<script>protectPage(['student']); loadQuiz(); startTimer(20);</script>
+</body></html>

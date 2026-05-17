@@ -1,1 +1,27 @@
-<!DOCTYPE html><html lang="ky"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Кирүү — Smart Bilim</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><div class="logo">🎓</div><div><h1>Smart Bilim</h1><p>Онлайн баалоо жана мониторинг системасы</p></div></div><nav><a href="index.html">Башкы бет</a><a href="about.html">Маалымат</a><a href="login.html">Кирүү</a><a href="test.html">Тест</a><a href="monitoring.html">Мониторинг</a><a href="teacher.html">Мугалим панели</a><a href="admin.html">Админ</a></nav></header><main class="panel"><div class="section-head"><div class="mini-logo">🔐</div><h2>Кирүү жана регистрация</h2></div><div class="grid-2"><div><h3>Кирүү</h3><label>Роль</label><select id="loginRole"><option value="student">Окуучу</option><option value="teacher">Мугалим</option><option value="admin">Админ</option></select><label>Email</label><input id="loginEmail" type="email" placeholder="email"><label>Сыр сөз</label><input id="loginPass" type="password" placeholder="сыр сөз"><button class="btn blue" onclick="loginUser()">Кирүү</button><div id="authMsg" class="result-box"></div></div><div><h3>Регистрация</h3><label>Роль</label><select id="regRole"><option value="student">Окуучу</option><option value="teacher">Мугалим</option><option value="admin">Админ</option></select><label>Аты-жөнү</label><input id="regName" placeholder="Асанов Нурбек"><label>Email</label><input id="regEmail" type="email" placeholder="email"><label>Сыр сөз</label><input id="regPass" type="password" placeholder="сыр сөз"><button class="btn green" onclick="registerUser()">Катталуу</button><div class="hint"><b>Эскертүү:</b> бул GitHub Pages үчүн демо аутентификация. Маалымат браузердин localStorage бөлүгүндө сакталат.</div></div></div></main><script src="auth.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ky"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Кирүү — Smart Bilim</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html">Smart <span>Bilim</span></a>
+  <nav class="nav" id="mainNav">
+    <a href="index.html">Башкы бет</a>
+    <a href="login.html">Кирүү</a>
+    <a href="register.html">Катталуу</a>
+  </nav>
+</header>
+
+<main class="container">
+<div class="card" style="max-width:520px;margin:auto">
+<h2>Системага кирүү</h2>
+<label>Email</label><input id="email" type="email" placeholder="email@example.com">
+<label>Пароль</label><input id="password" type="password" placeholder="Пароль">
+<button class="btn blue" onclick="login()">Кирүү</button>
+<p>Аккаунт жокпу? <a href="register.html" style="color:#93c5fd">Катталуу</a></p>
+<div id="msg" class="notice hidden"></div>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/auth.js"></script>
+</body></html>
